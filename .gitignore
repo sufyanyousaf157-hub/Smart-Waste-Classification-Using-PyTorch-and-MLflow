@@ -1,0 +1,34 @@
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Dataset
+dataset/
+
+# MLflow local tracking
+mlruns/
+mlartifacts/
+
+# IDE settings
+.vscode/
+
+# Environment secrets
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+# MLflow database
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+
+# Dataset split CSV files
+train.csv
+validation.csv
+test.csv
