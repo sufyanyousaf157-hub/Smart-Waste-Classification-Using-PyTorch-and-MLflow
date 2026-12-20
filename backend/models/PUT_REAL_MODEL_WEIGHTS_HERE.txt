@@ -1,0 +1,1 @@
+Place the actual PyTorch resnet18_waste.pth weights file in this folder. The .pth files in the uploaded ZIP are Git LFS pointer text files, not model weights.
