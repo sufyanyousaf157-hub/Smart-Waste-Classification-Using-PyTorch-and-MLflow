@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Waste Classification</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ffd21f'/><path d='M7 9h18v3H7zM9 14h14l-2 13H11z' fill='%2317211f'/></svg>">
+<link rel="stylesheet" href="styles.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#classify">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v4H5zM12 3h8v3h-8zM7 13h18l-2.500 16h-13z"/></svg>
+      Smart Waste
+    </a>
+    <nav aria-label="Main">
+      <a href="#classify">Classify</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#history">History</a>
+      <a href="#training">Training</a>
+    </nav>
+    <button id="status" class="status" type="button" title="Check again"><i></i><span>Checking</span></button>
+    <button id="theme" class="icon" type="button" aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <section id="page-classify" class="page">
+    <h1>Which bin does it go in?</h1>
+    <p class="lead">Add a photo of one item. The model sorts it into one of six materials.</p>
+    <div class="desk">
+      <div id="drop" class="drop">
+        <img id="preview" alt="" hidden>
+        <div id="dropText" class="drop-text">
+          <strong>Drop photos here</strong>
+          <span>or paste one with Ctrl+V. Up to 10 MB each.</span>
+        </div>
+        <div class="drop-actions">
+          <button id="choose" class="btn" type="button">Choose photos</button>
+          <button id="camera" class="btn quiet" type="button">Use camera</button>
+        </div>
+        <input id="file" type="file" accept="image/*" multiple hidden>
+      </div>
+      <div id="result" class="result" aria-live="polite"></div>
+    </div>
+    <div id="batch" class="batch" hidden></div>
+    <div id="samples" class="samples" hidden></div>
+    <div id="binsA" class="bins"></div>
+  </section>
+
+  <section id="page-dashboard" class="page" hidden>
+    <h1>Dashboard</h1>
+    <p id="dashLead" class="lead"></p>
+    <div id="dashBody"></div>
+    <div id="testBody"></div>
+  </section>
+
+  <section id="page-history" class="page" hidden>
+    <h1>History</h1>
+    <p id="histLead" class="lead"></p>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search file name" aria-label="Search file name">
+      <select id="filter" aria-label="Material"></select>
+      <select id="sort" aria-label="Sort by">
+        <option value="new">Newest first</option>
+        <option value="old">Oldest first</option>
+        <option value="low">Lowest confidence</option>
+        <option value="high">Highest confidence</option>
+      </select>
+      <button id="export" class="btn quiet" type="button">Export CSV</button>
+    </div>
+    <div id="histBody"></div>
+  </section>
+
+  <section id="page-training" class="page" hidden>
+    <h1>Training</h1>
+    <p id="trainLead" class="lead"></p>
+    <div id="trainBody"></div>
+  </section>
+</main>
+
+<dialog id="camDialog">
+  <h2>Take a photo</h2>
+  <video id="video" autoplay playsinline muted></video>
+  <div class="row"><button id="snap" class="btn" type="button">Take photo</button><button id="camClose" class="btn quiet" type="button">Cancel</button></div>
+</dialog>
+<dialog id="delDialog">
+  <h2>Delete this result?</h2>
+  <p id="delText"></p>
+  <div class="row"><button id="delYes" class="btn danger" type="button">Delete</button><button id="delNo" class="btn quiet" type="button">Keep</button></div>
+</dialog>
+<div id="tip" class="tip" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Photos from TrashNet by Gary Thung and Mindy Yang (MIT licence)
+https://github.com/garythung/trashnet
+
+Two photos per class from test.csv, which the model never saw in training.
+They were picked at random within one rule: the model gets 10 right and 2
+wrong, close to its 81% test accuracy.
