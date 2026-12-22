@@ -20,15 +20,4 @@ mlartifacts/
 # Environment secrets
 .env
 
-# OS files
-.DS_Store
-Thumbs.db
-# MLflow database
-mlflow.db
-mlflow.db-shm
-mlflow.db-wal
 
-# Dataset split CSV files
-train.csv
-validation.csv
-test.csv
